@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+﻿# Prosper Idemudia portfolio
 
-## Getting Started
+A Next.js portfolio with Home, About, Work, and Contact pages.
 
-First, run the development server:
+## Develop locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## SEO and launch
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Set `SITE_URL` to the final public origin (for example, `https://your-domain.com`) in the production environment before building. This enables absolute canonical URLs, the four-page XML sitemap, the sitemap link in `robots.txt`, and absolute structured-data URLs. `NEXT_PUBLIC_SITE_URL` is also supported. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` supplies the production origin automatically when system environment variables are enabled.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Do not set `SITE_URL` to a preview URL. Without a production URL, the site omits canonical URLs and returns an empty sitemap, avoiding incorrect signals before launch.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After launch, check `/robots.txt`, `/sitemap.xml`, and one page's canonical URL on the live site, then submit the sitemap in Google Search Console. Verify ownership there using the method Google provides.
