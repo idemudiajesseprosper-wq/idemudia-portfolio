@@ -2650,26 +2650,25 @@ body,
   .hero,
   .hero-grid {
     min-height: calc(100svh - 80px);
-    min-height: calc(100dvh - 80px);
   }
   .hero-grid {
-    padding-top: clamp(16px, 3dvh, 30px);
-    padding-bottom: clamp(46px, 10dvh, 85px);
+    padding-top: clamp(16px, 3svh, 30px);
+    padding-bottom: clamp(46px, 10svh, 85px);
   }
   .hero-medallion {
-    width: clamp(92px, 18dvh, 145px);
-    height: clamp(92px, 18dvh, 145px);
-    margin-bottom: clamp(14px, 4dvh, 40px);
+    width: clamp(92px, 18svh, 145px);
+    height: clamp(92px, 18svh, 145px);
+    margin-bottom: clamp(14px, 4svh, 40px);
   }
   .hero h1 {
     font-size: clamp(26px, 8.2vw, 54px);
   }
   .hero-actions {
-    margin-top: clamp(16px, 4dvh, 36px);
+    margin-top: clamp(16px, 4svh, 36px);
   }
   .hero-cta,
   .hero-cv {
-    min-height: clamp(40px, 6dvh, 50px);
+    min-height: clamp(40px, 6svh, 50px);
   }
 }
 

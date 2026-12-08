@@ -291,9 +291,31 @@ export default function HeroAtmosphere() {
 
     function resize() {
       const bounds = hero.getBoundingClientRect();
-      width = Math.max(1, bounds.width);
-      height = Math.max(1, bounds.height);
-      mobile = mobileScreen.matches;
+      const nextWidth = Math.max(1, bounds.width);
+      const nextHeight = Math.max(1, bounds.height);
+      const nextMobile = mobileScreen.matches;
+      if (
+        Math.abs(nextWidth - width) < 1 &&
+        Math.abs(nextHeight - height) < 1 &&
+        nextMobile === mobile
+      )
+        return;
+      const preserveNodes = nodes.length > 0 && nextMobile === mobile;
+      if (preserveNodes) {
+        const scaleX = nextWidth / width;
+        const scaleY = nextHeight / height;
+        for (const node of nodes) {
+          node.baseX *= scaleX;
+          node.baseY *= scaleY;
+        }
+        cursor.x *= scaleX;
+        cursor.targetX *= scaleX;
+        cursor.y *= scaleY;
+        cursor.targetY *= scaleY;
+      }
+      width = nextWidth;
+      height = nextHeight;
+      mobile = nextMobile;
       radius = mobile ? 125 : 145;
       const density = mobile ? 4600 : lowPower ? 7000 : 4400;
       const count = mobile
@@ -306,10 +328,16 @@ export default function HeroAtmosphere() {
       canvas.width = Math.round(width * pixelRatio);
       canvas.height = Math.round(height * pixelRatio);
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      nodes = makeNodes(width, height, count);
-      travelers = makeTravelers(nodes, radius, mobile ? 6 : lowPower ? 11 : 20);
-      cursor.x = cursor.targetX = width / 2;
-      cursor.y = cursor.targetY = height / 2;
+      if (!preserveNodes) {
+        nodes = makeNodes(width, height, count);
+        travelers = makeTravelers(
+          nodes,
+          radius,
+          mobile ? 6 : lowPower ? 11 : 20,
+        );
+        cursor.x = cursor.targetX = width / 2;
+        cursor.y = cursor.targetY = height / 2;
+      }
       paint(performance.now());
     }
 
