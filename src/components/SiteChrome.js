@@ -51,7 +51,7 @@ function Header({ theme, onToggleTheme, themeSwitching }) {
         >
           <span className="brand-icon">
             <Image
-              src="/prosper-symbol.svg"
+              src="/prosper-symbol.png"
               alt=""
               fill
               sizes="52px"
