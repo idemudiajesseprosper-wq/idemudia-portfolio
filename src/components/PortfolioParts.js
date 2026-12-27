@@ -15,7 +15,7 @@ export const projects = [
     image: "/jsp-real-shot.jpg",
     mobileImage: "/jsp-mobile.png",
     description:
-      "A real estate website for property rentals, sales, and management. Its admin dashboard lets administrators add listings and mark properties Available or Sold.",
+      "Property listings, rentals, and sales in one place, with a dashboard for keeping availability up to date.",
     tech: "Next.js · React",
   },
   {
@@ -23,10 +23,10 @@ export const projects = [
     title: "Winners’ Foundation School",
     category: "School website & management platform",
     url: "https://winnersfoundationschool.com",
-    image: "/winners-real-shot.jpg",
-    mobileImage: "/winners-mobile.png",
+    image: "/winners-desktop-2026.jpg",
+    mobileImage: "/winners-phone-2026.jpg",
     description:
-      "A school website with Home, About, Admissions, Gallery, Careers, and Contact pages, plus student and administrator login, an admin dashboard, and a student portal.",
+      "An online home for admissions, school life, and student access, supported by an admin dashboard.",
     tech: "Next.js · React",
   },
 ];
@@ -100,52 +100,61 @@ export function Project({ item }) {
   return (
     <article className="project">
       <div className="project-meta" data-reveal>
-        <span>{item.n} / SELECTED WORK</span>
+        <span>FEATURED PROJECT / {item.n}</span>
         <span>{item.category}</span>
       </div>
-      <a
-        href={item.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="project-preview"
-        aria-label={`View ${item.title} live`}
-      >
-        <div className="desktop">
-          <div className="browser-bar">
-            <span className="browser-dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span>{new URL(item.url).hostname}</span>
-            <span />
-          </div>
-          <div className="screen">
-            <Image
-              src={item.image}
-              alt={`Live website screenshot of ${item.title}`}
-              fill
-              sizes="(max-width: 700px) 90vw, 70vw"
-            />
-          </div>
-        </div>
-        <div className="mobile">
-          <div className="mobile-notch" />
-          <Image src={item.mobileImage} alt="" fill sizes="20vw" />
-        </div>
-        <span className="preview-icon">
-          <ArrowUpRight size={25} />
-        </span>
-      </a>
-      <div className="project-info" data-reveal>
-        <div>
+      <div className="project-showcase">
+        <div className="project-info" data-reveal>
+          <span className="project-kicker">
+            PROJECT {item.n} / DIGITAL EXPERIENCE
+          </span>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
           <span className="tech">{item.tech}</span>
+          <LinkArrow href={item.url} external>
+            View live project
+          </LinkArrow>
         </div>
-        <LinkArrow href={item.url} external>
-          View live project
-        </LinkArrow>
+        <a
+          href={item.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="project-preview"
+          aria-label={`View ${item.title} live`}
+          data-number={item.n}
+        >
+          <div className="desktop">
+            <div className="browser-bar">
+              <span className="browser-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+              <span>{new URL(item.url).hostname}</span>
+              <span />
+            </div>
+            <div className="screen">
+              <Image
+                src={item.image}
+                alt={`Live website screenshot of ${item.title}`}
+                fill
+                sizes="(max-width: 900px) 85vw, 50vw"
+              />
+            </div>
+          </div>
+          <div className="mobile">
+            <Image
+              src={item.mobileImage}
+              alt=""
+              fill
+              sizes="(max-width: 900px) 25vw, 15vw"
+            />
+          </div>
+          <span className="preview-caption">DESKTOP / MOBILE EXPERIENCE</span>
+          <span className="preview-icon">
+            <ArrowUpRight size={25} />
+          </span>
+        </a>
       </div>
     </article>
   );
